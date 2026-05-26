@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Montalvo Textil - Moda premium y elegante. Colecciones exclusivas para hombre y mujer." />
+  <meta name="keywords" content="moda premium, ropa elegante, Montalvo Textil, moda ejecutiva, luxury fashion" />
+  <title>Montalvo Textil | Elegancia que define tu estilo</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <!-- AOS Animations -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <!-- Swiper -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+<!-- ============================================================
+  PRELOADER
+============================================================ -->
+<div id="preloader">
+  <div class="preloader-inner">
+    <div class="brand-logo-preloader">MONTALVO<span>TEXTIL</span></div>
+    <div class="preloader-bar"><div class="preloader-fill"></div></div>
+  </div>
+</div>
+
+<!-- ============================================================
+  NAVBAR
+============================================================ -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container-fluid px-4 px-lg-5">
+
+    <!-- Logo -->
+    <a class="navbar-brand" href="#home">
+      <div class="brand-logo">
+        <span class="brand-name">MONTALVO</span>
+        <span class="brand-sub">TEXTIL</span>
+      </div>
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+      <span class="toggler-bar"></span>
+      <span class="toggler-bar"></span>
+      <span class="toggler-bar"></span>
+    </button>
+
+    <!-- Nav Links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link active" href="#home">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#colecciones">Colecciones</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Hombre</a>
+          <ul class="dropdown-menu dropdown-menu-dark-custom">
+            <li><a class="dropdown-item" href="#catalogo">Trajes</a></li>
+            <li><a class="dropdown-item" href="#catalogo">Camisas</a></li>
+            <li><a class="dropdown-item" href="#catalogo">Pantalones</a></li>
+            <li><a class="dropdown-item" href="#catalogo">Accesorios</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Mujer</a>
+          <ul class="dropdown-menu dropdown-menu-dark-custom">
+            <li><a class="dropdown-item" href="#catalogo">Vestidos</a></li>
+            <li><a class="dropdown-item" href="#catalogo">Blusas</a></li>
+            <li><a class="dropdown-item" href="#catalogo">Pantalones</a></li>
+            <li><a class="dropdown-item" href="#catalogo">Accesorios</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+      </ul>
+
+      <!-- Nav Icons -->
+      <div class="nav-icons d-flex align-items-center gap-3">
+        <button class="nav-icon-btn" id="searchToggle" title="Buscar">
+          <i class="bi bi-search"></i>
+        </button>
+        <button class="nav-icon-btn" id="themeToggle" title="Cambiar tema">
+          <i class="bi bi-moon-stars"></i>
+        </button>
+        <button class="nav-icon-btn position-relative" id="wishlistBtn" title="Favoritos">
+          <i class="bi bi-heart"></i>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+        <button class="nav-icon-btn position-relative" id="cartBtn" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" title="Carrito">
+          <i class="bi bi-bag"></i>
+          <span class="badge-count" id="cartCount">0</span>
+        </button>
+        <button class="nav-icon-btn" id="adminBtn" title="Panel Admin" onclick="openAdmin()">
+          <i class="bi bi-grid-3x3-gap"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="container">
+      <div class="search-inner">
+        <input type="text" id="searchInput" placeholder="Buscar productos..." class="search-field" />
+        <button class="search-close" onclick="closeSearch()"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+  CART OFFCANVAS
+============================================================ -->
+<div class="offcanvas offcanvas-end cart-offcanvas" tabindex="-1" id="cartOffcanvas">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Tu Carrito</h5>
+    <button type="button" class="btn-close-custom" data-bs-dismiss="offcanvas"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="offcanvas-body">
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotal" class="total-price">S/ 0.00</span>
+      </div>
+      <button class="btn-primary-gold w-100 mt-3">Finalizar Compra</button>
+      <button class="btn-outline-gold w-100 mt-2" data-bs-dismiss="offcanvas">Seguir Comprando</button>
+    </div>
+    <div id="cartEmpty" class="cart-empty">
+      <i class="bi bi-bag-x"></i>
+      <p>Tu carrito está vacío</p>
+      <a href="#catalogo" class="btn-primary-gold" data-bs-dismiss="offcanvas">Ver Productos</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+  HERO SECTION
+============================================================ -->
+<section class="hero-section" id="home">
+  <div class="hero-bg">
+    <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1920&q=80')"></div>
+    <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&q=80')"></div>
+    <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1920&q=80')"></div>
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow" data-aos="fade-up" data-aos-delay="200">Nueva Temporada 2026</div>
+    <h1 class="hero-title" data-aos="fade-up" data-aos-delay="400">
+      Elegancia que<br/><em>define tu estilo</em>
+    </h1>
+    <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="600">
+      Colecciones premium diseñadas para quienes aprecian la distinción
+    </p>
+    <div class="hero-buttons" data-aos="fade-up" data-aos-delay="800">
+      <a href="#catalogo" class="btn-hero-primary">Ver Colección</a>
+      <a href="#catalogo" class="btn-hero-secondary">Comprar Ahora</a>
+    </div>
+  </div>
+
+  <!-- Hero Nav Dots -->
+  <div class="hero-dots">
+    <span class="hero-dot active" onclick="goToSlide(0)"></span>
+    <span class="hero-dot" onclick="goToSlide(1)"></span>
+    <span class="hero-dot" onclick="goToSlide(2)"></span>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ============================================================
+  BRAND BAR
+============================================================ -->
+<section class="brand-bar">
+  <div class="container-fluid">
+    <div class="brand-bar-inner">
+      <div class="brand-stat" data-aos="fade-up"><span class="stat-num">15+</span><span class="stat-label">Años de experiencia</span></div>
+      <div class="brand-divider"></div>
+      <div class="brand-stat" data-aos="fade-up" data-aos-delay="100"><span class="stat-num">500+</span><span class="stat-label">Productos exclusivos</span></div>
+      <div class="brand-divider"></div>
+      <div class="brand-stat" data-aos="fade-up" data-aos-delay="200"><span class="stat-num">10K+</span><span class="stat-label">Clientes satisfechos</span></div>
+      <div class="brand-divider"></div>
+      <div class="brand-stat" data-aos="fade-up" data-aos-delay="300"><span class="stat-num">100%</span><span class="stat-label">Calidad premium</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+  COLLECTIONS SECTION
+============================================================ -->
+<section class="collections-section" id="colecciones">
+  <div class="container-fluid px-4 px-lg-5">
+    <div class="section-header text-center" data-aos="fade-up">
+      <span class="section-eyebrow">Descubre</span>
+      <h2 class="section-title">Nuestras Colecciones</h2>
+      <div class="title-underline"></div>
+    </div>
+
+    <div class="collections-grid">
+      <div class="collection-card large" data-aos="fade-right" data-aos-delay="100">
+        <div class="collection-img" style="background-image: url('https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&q=80')"></div>
+        <div class="collection-overlay">
+          <div class="collection-info">
+            <span class="collection-tag">Temporada 2026</span>
+            <h3>Moda Ejecutiva</h3>
+            <p>Elegancia para el mundo corporativo</p>
+            <a href="#catalogo" class="collection-link">Explorar <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="collection-card" data-aos="fade-up" data-aos-delay="150">
+        <div class="collection-img" style="background-image: url('https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=80')"></div>
+        <div class="collection-overlay">
+          <div class="collection-info">
+            <span class="collection-tag">Nuevo</span>
+            <h3>Casual Premium</h3>
+            <p>Confort con clase superior</p>
+            <a href="#catalogo" class="collection-link">Explorar <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="collection-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="collection-img" style="background-image: url('https://images.unsplash.com/photo-1558618047-3c8c76ca7d9e?w=600&q=80')"></div>
+        <div class="collection-overlay">
+          <div class="collection-info">
+            <span class="collection-tag">Exclusivo</span>
+            <h3>Moda Urbana</h3>
+            <p>Tendencias para la ciudad moderna</p>
+            <a href="#catalogo" class="collection-link">Explorar <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="collection-card wide" data-aos="fade-left" data-aos-delay="250">
+        <div class="collection-img" style="background-image: url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800&q=80')"></div>
+        <div class="collection-overlay">
+          <div class="collection-info">
+            <span class="collection-tag">Nueva Temporada</span>
+            <h3>Alta Costura</h3>
+            <p>Lo mejor de la moda internacional</p>
+            <a href="#catalogo" class="collection-link">Explorar <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+  PRODUCT CATALOG
+============================================================ -->
+<section class="catalog-section" id="catalogo">
+  <div class="container-fluid px-4 px-lg-5">
+    <div class="section-header text-center" data-aos="fade-up">
+      <span class="section-eyebrow">Exclusividad</span>
+      <h2 class="section-title">Catálogo de Productos</h2>
+      <div class="title-underline"></div>
+    </div>
+
+    <!-- Filters -->
+    <div class="catalog-filters" data-aos="fade-up" data-aos-delay="100">
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="hombre">Hombre</button>
+        <button class="filter-btn" data-filter="mujer">Mujer</button>
+        <button class="filter-btn" data-filter="ejecutivo">Ejecutivo</button>
+        <button class="filter-btn" data-filter="casual">Casual</button>
+        <button class="filter-btn" data-filter="urbano">Urbano</button>
+      </div>
+      <div class="filter-sort">
+        <select class="sort-select" id="sortSelect">
+          <option value="default">Ordenar por</option>
+          <option value="price-asc">Menor precio</option>
+          <option value="price-desc">Mayor precio</option>
+          <option value="newest">Más nuevos</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="productsGrid"></div>
+
+    <!-- Load More -->
+    <div class="text-center mt-5" data-aos="fade-up">
+      <button class="btn-outline-gold" id="loadMoreBtn">Cargar más productos</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+  NOSOTROS SECTION
+============================================================ -->
+<section class="about-section" id="nosotros">
+  <div class="container-fluid px-4 px-lg-5">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="about-images">
+          <div class="about-img-main">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Montalvo Textil atelier" />
+          </div>
+          <div class="about-img-accent">
+            <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=300&q=80" alt="Alta costura" />
+          </div>
+          <div class="about-badge">
+            <span class="badge-year">2009</span>
+            <span class="badge-text">Fundados</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-left" data-aos-delay="100">
+        <div class="about-content">
+          <span class="section-eyebrow">Nuestra Historia</span>
+          <h2 class="section-title">Pasión por la<br/><em>excelencia textil</em></h2>
+          <div class="title-underline"></div>
+          <p class="about-text">
+            Desde 2009, Montalvo Textil ha sido sinónimo de elegancia y sofisticación en el mundo de la moda premium latinoamericana. Nacimos con la visión de llevar la alta costura internacional a quienes valoran la distinción y la calidad.
+          </p>
+          <p class="about-text">
+            Cada prenda es creada con los tejidos más finos, cuidando cada detalle para que quien la vista sienta la diferencia de llevar algo verdaderamente especial. Nuestra filosofía combina tradición artesanal con diseño contemporáneo.
+          </p>
+
+          <div class="about-values">
+            <div class="value-item">
+              <div class="value-icon"><i class="bi bi-gem"></i></div>
+              <div>
+                <h5>Calidad Premium</h5>
+                <p>Materiales seleccionados de las mejores fábricas del mundo</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon"><i class="bi bi-award"></i></div>
+              <div>
+                <h5>Diseño Exclusivo</h5>
+                <p>Prendas únicas que te distinguen en cada ocasión</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon"><i class="bi bi-shield-check"></i></div>
+              <div>
+                <h5>Garantía Total</h5>
+                <p>Satisfacción garantizada en cada compra</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="#contacto" class="btn-primary-gold mt-4">Conoce más sobre nosotros</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+  FEATURED BANNER
+============================================================ -->
+<section class="feature-banner">
+  <div class="feature-banner-bg" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1920&q=80')"></div>
+  <div class="feature-banner-overlay"></div>
+  <div class="feature-banner-content" data-aos="zoom-in">
+    <span class="section-eyebrow">Edición Limitada</span>
+    <h2>Nueva Temporada<br/><em>Otoño — Invierno 2026</em></h2>
+    <p>Piezas exclusivas disponibles por tiempo limitado</p>
+    <a href="#catalogo" class="btn-hero-primary">Descubrir Ahora</a>
+  </div>
+</section>
+
+<!-- ============================================================
+  TESTIMONIALS
+============================================================ -->
+<section class="testimonials-section" id="testimonios">
+  <div class="container-fluid px-4 px-lg-5">
+    <div class="section-header text-center" data-aos="fade-up">
+      <span class="section-eyebrow">Opiniones</span>
+      <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+      <div class="title-underline"></div>
+    </div>
+
+    <div class="swiper testimonials-swiper" data-aos="fade-up" data-aos-delay="100">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"La calidad de las prendas de Montalvo Textil es simplemente excepcional. Cada pieza que he comprado supera mis expectativas. Son mi marca de confianza para look ejecutivo."</p>
+            <div class="testimonial-author">
+              <img src="https://i.pravatar.cc/60?img=1" alt="Cliente" />
+              <div>
+                <strong>Carlos Mendoza</strong>
+                <span>Gerente Financiero, Lima</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Compré un vestido de la colección Casual Premium y recibí cumplidos durante toda la semana. La tela es suavísima y el corte es perfecto. ¡100% recomendable!"</p>
+            <div class="testimonial-author">
+              <img src="https://i.pravatar.cc/60?img=5" alt="Cliente" />
+              <div>
+                <strong>Valeria Torres</strong>
+                <span>Diseñadora de Interiores, Miraflores</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Llevo 3 años siendo cliente de Montalvo Textil. La atención es impecable y la ropa tiene una durabilidad increíble. Definitivamente una inversión que vale cada sol."</p>
+            <div class="testimonial-author">
+              <img src="https://i.pravatar.cc/60?img=11" alt="Cliente" />
+              <div>
+                <strong>Rodrigo Sánchez</strong>
+                <span>Abogado Corporativo, San Isidro</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"La colección urbana me tiene completamente enamorada. Mezclan perfectamente el estilo moderno con la comodidad. Mi guardarropa ha cambiado completamente desde que los descubrí."</p>
+            <div class="testimonial-author">
+              <img src="https://i.pravatar.cc/60?img=9" alt="Cliente" />
+              <div>
+                <strong>Fernanda Castillo</strong>
+                <span>Directora de Marketing, Surco</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+  CONTACT SECTION
+============================================================ -->
+<section class="contact-section" id="contacto">
+  <div class="container-fluid px-4 px-lg-5">
+    <div class="section-header text-center" data-aos="fade-up">
+      <span class="section-eyebrow">Hablemos</span>
+      <h2 class="section-title">Contáctanos</h2>
+      <div class="title-underline"></div>
+    </div>
+
+    <div class="row g-5 mt-2">
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="bi bi-geo-alt"></i></div>
+            <div>
+              <h5>Dirección</h5>
+              <p>Av. Javier Prado Este 2450, San Isidro<br/>Lima, Perú</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="bi bi-whatsapp"></i></div>
+            <div>
+              <h5>WhatsApp</h5>
+              <p><a href="https://wa.me/51999888777">+51 999 888 777</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="bi bi-envelope"></i></div>
+            <div>
+              <h5>Email Empresarial</h5>
+              <p><a href="mailto:info@montalvotextil.com">info@montalvotextil.com</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="bi bi-clock"></i></div>
+            <div>
+              <h5>Horario de Atención</h5>
+              <p>Lunes - Sábado: 9:00 AM - 8:00 PM<br/>Domingo: 10:00 AM - 6:00 PM</p>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div class="contact-socials">
+            <a href="#" class="social-link instagram" title="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-link facebook" title="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-link tiktok" title="TikTok"><i class="bi bi-tiktok"></i></a>
+            <a href="https://wa.me/51999888777" class="social-link whatsapp" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+            <a href="#" class="social-link linkedin" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7" data-aos="fade-left" data-aos-delay="100">
+        <form class="contact-form" id="contactForm">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="form-group-premium">
+                <label>Nombre completo</label>
+                <input type="text" class="form-control-premium" placeholder="Tu nombre" required />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group-premium">
+                <label>Correo electrónico</label>
+                <input type="email" class="form-control-premium" placeholder="tu@correo.com" required />
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="form-group-premium">
+                <label>Asunto</label>
+                <input type="text" class="form-control-premium" placeholder="¿En qué podemos ayudarte?" />
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="form-group-premium">
+                <label>Mensaje</label>
+                <textarea class="form-control-premium" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+              </div>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn-primary-gold w-100">
+                <i class="bi bi-send me-2"></i>Enviar Mensaje
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Map -->
+        <div class="map-container mt-4">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.0!2d-77.0282!3d-12.0797!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c88c25a74a27%3A0x7e0e2b15f87ac63c!2sAv.%20Javier%20Prado%20Este%2C%20San%20Isidro%2015036!5e0!3m2!1ses!2spe!4v1700000000000!5m2!1ses!2spe"
+            width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="Montalvo Textil Ubicación">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+  FOOTER
+============================================================ -->
+<footer class="footer-premium">
+  <div class="footer-top">
+    <div class="container-fluid px-4 px-lg-5">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <div class="brand-logo">
+              <span class="brand-name">MONTALVO</span>
+              <span class="brand-sub">TEXTIL</span>
+            </div>
+            <p class="footer-desc">
+              Moda premium que trasciende tendencias. Cada prenda es una declaración de elegancia y distinción, diseñada para quienes exigen lo mejor.
+            </p>
+            <div class="footer-socials">
+              <a href="#" class="social-link instagram"><i class="bi bi-instagram"></i></a>
+              <a href="#" class="social-link facebook"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="social-link tiktok"><i class="bi bi-tiktok"></i></a>
+              <a href="https://wa.me/51999888777" class="social-link whatsapp"><i class="bi bi-whatsapp"></i></a>
+              <a href="#" class="social-link linkedin"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-4">
+          <h6 class="footer-heading">Colecciones</h6>
+          <ul class="footer-links">
+            <li><a href="#colecciones">Moda Ejecutiva</a></li>
+            <li><a href="#colecciones">Casual Premium</a></li>
+            <li><a href="#colecciones">Moda Urbana</a></li>
+            <li><a href="#colecciones">Alta Costura</a></li>
+            <li><a href="#colecciones">Nueva Temporada</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-4">
+          <h6 class="footer-heading">Empresa</h6>
+          <ul class="footer-links">
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="#">Trabaja con nosotros</a></li>
+            <li><a href="#">Política de privacidad</a></li>
+            <li><a href="#">Términos y condiciones</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-4">
+          <h6 class="footer-heading">Newsletter Premium</h6>
+          <p class="footer-newsletter-text">Recibe las últimas tendencias y ofertas exclusivas</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="tu@correo.com" class="newsletter-input" />
+            <button class="newsletter-btn"><i class="bi bi-arrow-right"></i></button>
+          </div>
+          <div class="footer-payment mt-3">
+            <span class="payment-label">Pagos seguros:</span>
+            <div class="payment-icons">
+              <i class="bi bi-credit-card"></i>
+              <i class="bi bi-paypal"></i>
+              <i class="bi bi-bank"></i>
+              <i class="bi bi-phone"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container-fluid px-4 px-lg-5">
+      <div class="footer-bottom-inner">
+        <p>© 2026 Montalvo Textil — Todos los derechos reservados</p>
+        <p>Diseñado con <i class="bi bi-heart-fill text-danger"></i> en Lima, Perú</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+  WHATSAPP FLOAT BUTTON
+============================================================ -->
+<a href="https://wa.me/51999888777?text=Hola%2C%20me%20interesa%20conocer%20más%20sobre%20sus%20productos" class="whatsapp-float" target="_blank" title="Chatear por WhatsApp">
+  <i class="bi bi-whatsapp"></i>
+  <span class="whatsapp-pulse"></span>
+</a>
+
+<!-- Back to top -->
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+  <i class="bi bi-chevron-up"></i>
+</button>
+
+<!-- ============================================================
+  ADMIN PANEL MODAL
+============================================================ -->
+<div class="modal fade admin-modal" id="adminModal" tabindex="-1">
+  <div class="modal-dialog modal-fullscreen">
+    <div class="modal-content">
+      <div class="modal-header admin-header">
+        <div class="admin-brand">
+          <i class="bi bi-grid-3x3-gap-fill me-2"></i>
+          <span>Panel de Administración — Montalvo Textil</span>
+        </div>
+        <button type="button" class="btn-close-custom" data-bs-dismiss="modal"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="modal-body admin-body p-0">
+        <div class="admin-layout">
+
+          <!-- Sidebar -->
+          <div class="admin-sidebar">
+            <nav class="admin-nav">
+              <a class="admin-nav-item active" data-tab="dashboard"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+              <a class="admin-nav-item" data-tab="products"><i class="bi bi-box-seam"></i><span>Productos</span></a>
+              <a class="admin-nav-item" data-tab="add-product"><i class="bi bi-plus-circle"></i><span>Agregar Producto</span></a>
+              <a class="admin-nav-item" data-tab="orders"><i class="bi bi-receipt"></i><span>Pedidos</span></a>
+              <a class="admin-nav-item" data-tab="inventory"><i class="bi bi-archive"></i><span>Inventario</span></a>
+              <a class="admin-nav-item" data-tab="users"><i class="bi bi-people"></i><span>Usuarios</span></a>
+              <a class="admin-nav-item" data-tab="reports"><i class="bi bi-bar-chart"></i><span>Reportes</span></a>
+            </nav>
+          </div>
+
+          <!-- Main Admin Content -->
+          <div class="admin-main">
+
+            <!-- DASHBOARD TAB -->
+            <div class="admin-tab active" id="tab-dashboard">
+              <h3 class="admin-title">Dashboard General</h3>
+              <div class="admin-stats-grid">
+                <div class="admin-stat-card">
+                  <div class="stat-icon sales"><i class="bi bi-currency-dollar"></i></div>
+                  <div class="stat-info">
+                    <span class="stat-value">S/ 48,350</span>
+                    <span class="stat-name">Ventas del mes</span>
+                    <span class="stat-change positive"><i class="bi bi-arrow-up"></i> +12.5%</span>
+                  </div>
+                </div>
+                <div class="admin-stat-card">
+                  <div class="stat-icon orders"><i class="bi bi-bag-check"></i></div>
+                  <div class="stat-info">
+                    <span class="stat-value">234</span>
+                    <span class="stat-name">Pedidos totales</span>
+                    <span class="stat-change positive"><i class="bi bi-arrow-up"></i> +8.2%</span>
+                  </div>
+                </div>
+                <div class="admin-stat-card">
+                  <div class="stat-icon products-s"><i class="bi bi-box-seam"></i></div>
+                  <div class="stat-info">
+                    <span class="stat-value" id="totalProductsStat">12</span>
+                    <span class="stat-name">Productos activos</span>
+                    <span class="stat-change neutral"><i class="bi bi-dash"></i> Sin cambios</span>
+                  </div>
+                </div>
+                <div class="admin-stat-card">
+                  <div class="stat-icon users-s"><i class="bi bi-people"></i></div>
+                  <div class="stat-info">
+                    <span class="stat-value">1,847</span>
+                    <span class="stat-name">Usuarios registrados</span>
+                    <span class="stat-change positive"><i class="bi bi-arrow-up"></i> +24.1%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row g-4 mt-2">
+                <div class="col-lg-8">
+                  <div class="admin-chart-card">
+                    <h5>Ventas Mensuales 2026</h5>
+                    <canvas id="salesChart" height="120"></canvas>
+                  </div>
+                </div>
+                <div class="col-lg-4">
+                  <div class="admin-chart-card">
+                    <h5>Ventas por Categoría</h5>
+                    <canvas id="categoryChart" height="200"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <div class="admin-chart-card mt-4">
+                <h5>Productos más vendidos</h5>
+                <div class="top-products-list" id="topProductsList"></div>
+              </div>
+            </div>
+
+            <!-- PRODUCTS TAB -->
+            <div class="admin-tab" id="tab-products">
+              <div class="admin-tab-header">
+                <h3 class="admin-title">Gestión de Productos</h3>
+                <button class="btn-primary-gold btn-sm" onclick="switchAdminTab('add-product')">
+                  <i class="bi bi-plus-lg me-1"></i>Nuevo Producto
+                </button>
+              </div>
+              <div class="admin-products-table" id="adminProductsTable"></div>
+            </div>
+
+            <!-- ADD PRODUCT TAB -->
+            <div class="admin-tab" id="tab-add-product">
+              <h3 class="admin-title" id="addProductTitle">Agregar Nuevo Producto</h3>
+              <div class="row g-4">
+                <div class="col-lg-8">
+                  <div class="admin-form-card">
+                    <div class="row g-3">
+                      <div class="col-12">
+                        <div class="form-group-premium">
+                          <label>Nombre del producto</label>
+                          <input type="text" class="form-control-premium" id="prodName" placeholder="Ej. Traje Ejecutivo Milano" />
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-group-premium">
+                          <label>Precio (S/)</label>
+                          <input type="number" class="form-control-premium" id="prodPrice" placeholder="0.00" />
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-group-premium">
+                          <label>Precio con descuento (S/) — Opcional</label>
+                          <input type="number" class="form-control-premium" id="prodSalePrice" placeholder="0.00" />
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-group-premium">
+                          <label>Categoría</label>
+                          <select class="form-control-premium" id="prodCategory">
+                            <option value="hombre">Hombre</option>
+                            <option value="mujer">Mujer</option>
+                            <option value="ejecutivo">Ejecutivo</option>
+                            <option value="casual">Casual</option>
+                            <option value="urbano">Urbano</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-group-premium">
+                          <label>Stock disponible</label>
+                          <input type="number" class="form-control-premium" id="prodStock" placeholder="0" />
+                        </div>
+                      </div>
+                      <div class="col-12">
+                        <div class="form-group-premium">
+                          <label>Tallas disponibles</label>
+                          <div class="sizes-selector" id="sizeSelector">
+                            <button type="button" class="size-btn" data-size="XS">XS</button>
+                            <button type="button" class="size-btn" data-size="S">S</button>
+                            <button type="button" class="size-btn" data-size="M">M</button>
+                            <button type="button" class="size-btn" data-size="L">L</button>
+                            <button type="button" class="size-btn" data-size="XL">XL</button>
+                            <button type="button" class="size-btn" data-size="XXL">XXL</button>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-12">
+                        <div class="form-group-premium">
+                          <label>Etiqueta</label>
+                          <div class="d-flex gap-2">
+                            <button type="button" class="tag-btn active" data-tag="">Sin etiqueta</button>
+                            <button type="button" class="tag-btn" data-tag="Nuevo">Nuevo</button>
+                            <button type="button" class="tag-btn" data-tag="Oferta">Oferta</button>
+                            <button type="button" class="tag-btn" data-tag="Exclusivo">Exclusivo</button>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-12">
+                        <div class="form-group-premium">
+                          <label>URL de imagen (o pega una URL de imagen)</label>
+                          <input type="url" class="form-control-premium" id="prodImage" placeholder="https://images.unsplash.com/..." />
+                        </div>
+                      </div>
+                    </div>
+                    <div class="mt-4 d-flex gap-3">
+                      <button class="btn-primary-gold" onclick="saveProduct()">
+                        <i class="bi bi-check2 me-2"></i>Guardar Producto
+                      </button>
+                      <button class="btn-outline-gold" onclick="resetProductForm()">
+                        <i class="bi bi-x-lg me-2"></i>Cancelar
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-4">
+                  <div class="admin-form-card">
+                    <h6>Vista previa</h6>
+                    <div class="product-preview" id="productPreview">
+                      <div class="preview-img-placeholder">
+                        <i class="bi bi-image"></i>
+                        <span>Sin imagen</span>
+                      </div>
+                      <div class="preview-info">
+                        <p id="previewName" class="preview-name">Nombre del producto</p>
+                        <p id="previewPrice" class="preview-price">S/ 0.00</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ORDERS TAB -->
+            <div class="admin-tab" id="tab-orders">
+              <h3 class="admin-title">Pedidos Recientes</h3>
+              <div class="admin-orders-table">
+                <table class="admin-table">
+                  <thead>
+                    <tr><th>#Pedido</th><th>Cliente</th><th>Productos</th><th>Total</th><th>Estado</th><th>Fecha</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>#MT-2026-001</td><td>Carlos Mendoza</td><td>Traje Milano + Camisa</td><td>S/ 890</td><td><span class="status-badge delivered">Entregado</span></td><td>24/05/2026</td></tr>
+                    <tr><td>#MT-2026-002</td><td>Valeria Torres</td><td>Vestido Primavera</td><td>S/ 450</td><td><span class="status-badge processing">En proceso</span></td><td>25/05/2026</td></tr>
+                    <tr><td>#MT-2026-003</td><td>Rodrigo Sánchez</td><td>Pantalón Ejecutivo x2</td><td>S/ 380</td><td><span class="status-badge shipped">Enviado</span></td><td>25/05/2026</td></tr>
+                    <tr><td>#MT-2026-004</td><td>Ana García</td><td>Blusa Seda + Accesorios</td><td>S/ 260</td><td><span class="status-badge pending">Pendiente</span></td><td>26/05/2026</td></tr>
+                    <tr><td>#MT-2026-005</td><td>Marco Díaz</td><td>Conjunto Casual Urban</td><td>S/ 520</td><td><span class="status-badge processing">En proceso</span></td><td>26/05/2026</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- INVENTORY TAB -->
+            <div class="admin-tab" id="tab-inventory">
+              <h3 class="admin-title">Gestión de Inventario</h3>
+              <div id="inventoryTable"></div>
+            </div>
+
+            <!-- USERS TAB -->
+            <div class="admin-tab" id="tab-users">
+              <h3 class="admin-title">Usuarios Registrados</h3>
+              <div class="admin-orders-table">
+                <table class="admin-table">
+                  <thead>
+                    <tr><th>ID</th><th>Nombre</th><th>Email</th><th>Pedidos</th><th>Total gastado</th><th>Estado</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>#U001</td><td>Carlos Mendoza</td><td>carlos@email.com</td><td>8</td><td>S/ 4,200</td><td><span class="status-badge delivered">Activo</span></td></tr>
+                    <tr><td>#U002</td><td>Valeria Torres</td><td>valeria@email.com</td><td>5</td><td>S/ 2,850</td><td><span class="status-badge delivered">Activo</span></td></tr>
+                    <tr><td>#U003</td><td>Rodrigo Sánchez</td><td>rodrigo@email.com</td><td>12</td><td>S/ 6,400</td><td><span class="status-badge delivered">Activo</span></td></tr>
+                    <tr><td>#U004</td><td>Ana García</td><td>ana@email.com</td><td>3</td><td>S/ 780</td><td><span class="status-badge pending">Inactivo</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- REPORTS TAB -->
+            <div class="admin-tab" id="tab-reports">
+              <h3 class="admin-title">Reportes y Análisis</h3>
+              <div class="row g-4">
+                <div class="col-lg-6">
+                  <div class="admin-chart-card">
+                    <h5>Ingresos semanales</h5>
+                    <canvas id="weeklyChart" height="200"></canvas>
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="admin-chart-card">
+                    <h5>Distribución por género</h5>
+                    <canvas id="genderChart" height="200"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="notifToast" class="toast premium-toast align-items-center" role="alert">
+    <div class="d-flex">
+      <div class="toast-body" id="toastMsg">Mensaje aquí</div>
+      <button type="button" class="btn-close ms-auto me-2" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<!-- Swiper -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<!-- Custom JS -->
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

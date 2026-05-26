@@ -1,0 +1,162 @@
+/* ============================================================
+   MONTALVO TEXTIL — Products Data (products.js)
+   ============================================================ */
+
+const initialProducts = [
+  {
+    id: 1,
+    name: "Traje Ejecutivo Milano",
+    category: "ejecutivo",
+    gender: "hombre",
+    price: 890,
+    salePrice: null,
+    tag: "Nuevo",
+    sizes: ["S","M","L","XL"],
+    stock: 15,
+    image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&q=80",
+    sales: 48
+  },
+  {
+    id: 2,
+    name: "Vestido Primavera Seda",
+    category: "mujer",
+    gender: "mujer",
+    price: 560,
+    salePrice: 450,
+    tag: "Oferta",
+    sizes: ["XS","S","M","L"],
+    stock: 8,
+    image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80",
+    sales: 62
+  },
+  {
+    id: 3,
+    name: "Camisa Premium Oxford",
+    category: "hombre",
+    gender: "hombre",
+    price: 280,
+    salePrice: null,
+    tag: "Exclusivo",
+    sizes: ["S","M","L","XL","XXL"],
+    stock: 22,
+    image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=600&q=80",
+    sales: 35
+  },
+  {
+    id: 4,
+    name: "Blusa Elegante Mujer",
+    category: "mujer",
+    gender: "mujer",
+    price: 320,
+    salePrice: null,
+    tag: "Nuevo",
+    sizes: ["XS","S","M","L","XL"],
+    stock: 18,
+    image: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80",
+    sales: 29
+  },
+  {
+    id: 5,
+    name: "Pantalón Ejecutivo",
+    category: "ejecutivo",
+    gender: "hombre",
+    price: 380,
+    salePrice: null,
+    tag: "",
+    sizes: ["S","M","L","XL","XXL"],
+    stock: 30,
+    image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&q=80",
+    sales: 41
+  },
+  {
+    id: 6,
+    name: "Conjunto Casual Urban",
+    category: "urbano",
+    gender: "hombre",
+    price: 520,
+    salePrice: 420,
+    tag: "Oferta",
+    sizes: ["S","M","L","XL"],
+    stock: 12,
+    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80",
+    sales: 55
+  },
+  {
+    id: 7,
+    name: "Chaqueta Urbana Mujer",
+    category: "urbano",
+    gender: "mujer",
+    price: 650,
+    salePrice: null,
+    tag: "Nuevo",
+    sizes: ["XS","S","M","L"],
+    stock: 7,
+    image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=600&q=80",
+    sales: 22
+  },
+  {
+    id: 8,
+    name: "Vestido Casual Premium",
+    category: "casual",
+    gender: "mujer",
+    price: 480,
+    salePrice: null,
+    tag: "Exclusivo",
+    sizes: ["XS","S","M","L","XL"],
+    stock: 14,
+    image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600&q=80",
+    sales: 38
+  },
+  {
+    id: 9,
+    name: "Trench Coat Clásico",
+    category: "casual",
+    gender: "mujer",
+    price: 780,
+    salePrice: null,
+    tag: "Exclusivo",
+    sizes: ["XS","S","M","L"],
+    stock: 5,
+    image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600&q=80",
+    sales: 18
+  },
+  {
+    id: 10,
+    name: "Polo Casual Hombre",
+    category: "casual",
+    gender: "hombre",
+    price: 190,
+    salePrice: 150,
+    tag: "Oferta",
+    sizes: ["S","M","L","XL","XXL"],
+    stock: 35,
+    image: "https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=600&q=80",
+    sales: 71
+  },
+  {
+    id: 11,
+    name: "Falda Midi Elegante",
+    category: "ejecutivo",
+    gender: "mujer",
+    price: 340,
+    salePrice: null,
+    tag: "Nuevo",
+    sizes: ["XS","S","M","L"],
+    stock: 11,
+    image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&q=80",
+    sales: 27
+  },
+  {
+    id: 12,
+    name: "Hoodie Premium Urban",
+    category: "urbano",
+    gender: "hombre",
+    price: 360,
+    salePrice: null,
+    tag: "",
+    sizes: ["S","M","L","XL","XXL"],
+    stock: 20,
+    image: "https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=600&q=80",
+    sales: 44
+  }
+];
